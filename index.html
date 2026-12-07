@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 WRAPPED · Molins de Rei</title>
+    <!-- Tipografies estil Wrapped (Condensada Itàlica + Sans geomètrica) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,500;1,700;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- html2canvas per generar imatges PNG reals de les targetes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Textura de gra cinematogràfic subtil -->
+    <div class="grain-overlay"></div>
+
+    <!-- ==========================================
+         PANTALLA DE CONFIGURACIÓ (ONBOARDING)
+         ========================================== -->
+    <section id="intro-screen" class="active">
+        <div class="aura-canvas">
+            <div class="aura-wave wave-1"></div>
+            <div class="aura-wave wave-2"></div>
+            <div class="aura-wave wave-3"></div>
+        </div>
+
+        <div class="intro-wrapper">
+            <div class="wrapped-brand-lockup">
+                <!-- Emblema original Pont de la Cadena + Flama del Camell -->
+                <svg class="molins-wave-logo" viewBox="0 0 48 48" fill="none" aria-label="Emblema Molins de Rei 2026">
+                    <circle cx="24" cy="24" r="24" fill="#121212"/>
+                    <path d="M10 31.5H38" stroke="#1ED760" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M13 31.5C13 24 17.8 19.5 24 19.5C30.2 19.5 35 24 35 31.5" stroke="#1ED760" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M24 10.5L27 15L24 18.8L21 15L24 10.5Z" fill="#D2F865"/>
+                </svg>
+                <h1 class="wrapped-logo-text"><span class="year-bold">2026</span><span class="word-light">WRAPPED</span></h1>
+            </div>
+            <p class="intro-kicker">EDICIÓ MOLINS DE REI</p>
+
+            <div class="config-panel">
+                <div class="step-indicators" id="step-indicators">
+                    <span class="step-dot active" data-step="1">1. Tu</span>
+                    <span class="step-dot" data-step="2">2. Zona</span>
+                    <span class="step-dot" data-step="3">3. Ruta</span>
+                    <span class="step-dot" data-step="4">4. Nit</span>
+                    <span class="step-dot" data-step="5">5. Fites</span>
+                    <span class="step-dot" data-step="6">6. Temes</span>
+                </div>
+
+                <!-- PAS 1: NOM, EDAT REAL I MES -->
+                <div class="form-step active" id="form-step-1">
+                    <div class="dual-input-row">
+                        <div style="flex: 2;">
+                            <label class="field-label">Com et diuen pel poble?</label>
+                            <input type="text" id="userName" class="wrapped-input" placeholder="El teu nom o malnom..." maxlength="22" autocomplete="off">
+                        </div>
+                        <div style="flex: 1;">
+                            <label class="field-label">Edat actual</label>
+                            <input type="number" id="userRealAge" class="wrapped-input" placeholder="Ex: 24" min="10" max="99" value="22">
+                        </div>
+                    </div>
+
+                    <label class="field-label">Quin mes vas néixer? (Definirà el teu mes astral)</label>
+                    <div class="month-selector-grid" id="month-grid">
+                        <button type="button" class="month-chip" data-month="gener">Gen</button>
+                        <button type="button" class="month-chip" data-month="febrer">Feb</button>
+                        <button type="button" class="month-chip" data-month="març">Mar</button>
+                        <button type="button" class="month-chip" data-month="abril">Abr</button>
+                        <button type="button" class="month-chip" data-month="maig">Mai</button>
+                        <button type="button" class="month-chip" data-month="juny">Jun</button>
+                        <button type="button" class="month-chip" data-month="juliol">Jul</button>
+                        <button type="button" class="month-chip" data-month="agost">Ago</button>
+                        <button type="button" class="month-chip" data-month="setembre">Set</button>
+                        <button type="button" class="month-chip" data-month="octubre">Oct</button>
+                        <button type="button" class="month-chip" data-month="novembre">Nov</button>
+                        <button type="button" class="month-chip" data-month="desembre">Des</button>
+                    </div>
+
+                    <button type="button" class="wrapped-cta-btn" onclick="nextFormStep(2)">SEGÜENT <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- PAS 2: BARRI (15 ZONES DE MOLINS) I ACTITUD -->
+                <div class="form-step" id="form-step-2">
+                    <label class="field-label">Quina és la teva zona zero a Molins?</label>
+                    <div class="chip-group scrollable-zones" id="barri-group">
+                        <button type="button" class="select-chip" data-val="El Centre / Plaça de l'Església"><i class="fa-solid fa-church"></i> El Centre</button>
+                        <button type="button" class="select-chip" data-val="El Canal"><i class="fa-solid fa-square-parking"></i> El Canal</button>
+                        <button type="button" class="select-chip" data-val="La Granja"><i class="fa-solid fa-house-chimney"></i> La Granja</button>
+                        <button type="button" class="select-chip" data-val="Pont de la Cadena"><i class="fa-solid fa-archway"></i> Pont de la Cadena</button>
+                        <button type="button" class="select-chip" data-val="Les Conserves"><i class="fa-solid fa-industry"></i> Les Conserves</button>
+                        <button type="button" class="select-chip" data-val="Bonavista"><i class="fa-solid fa-sun"></i> Bonavista</button>
+                        <button type="button" class="select-chip" data-val="La Rierada"><i class="fa-solid fa-water"></i> La Rierada</button>
+                        <button type="button" class="select-chip" data-val="Vallpineda"><i class="fa-solid fa-mountain-sun"></i> Vallpineda</button>
+                        <button type="button" class="select-chip" data-val="Sant Bartomeu de la Quadra"><i class="fa-solid fa-tree-city"></i> Sant Bartomeu</button>
+                        <button type="button" class="select-chip" data-val="Can Graner"><i class="fa-solid fa-seedling"></i> Can Graner</button>
+                        <button type="button" class="select-chip" data-val="El Palau"><i class="fa-solid fa-landmark"></i> El Palau</button>
+                        <button type="button" class="select-chip" data-val="L'Estació / Terraplè"><i class="fa-solid fa-train"></i> Estació / Terraplè</button>
+                        <button type="button" class="select-chip" data-val="Les Guardioles / Riera Bonet"><i class="fa-solid fa-compass"></i> Les Guardioles / Riera Bonet</button>
+                        <button type="button" class="select-chip" data-val="El Pla / Polígon"><i class="fa-solid fa-warehouse"></i> El Pla / Polígon</button>
+                        <button type="button" class="select-chip" data-val="Collserola / Santa Creu"><i class="fa-solid fa-tree"></i> Collserola / Sta. Creu</button>
+                    </div>
+
+                    <label class="field-label">Com has viscut el ritme del 2026?</label>
+                    <div class="chip-group" id="vibe-group">
+                        <button type="button" class="select-chip" data-val="festa"><i class="fa-solid fa-fire"></i> De festa en festa</button>
+                        <button type="button" class="select-chip" data-val="obres"><i class="fa-solid fa-person-digging"></i> Esquivant obres</button>
+                        <button type="button" class="select-chip" data-val="esport"><i class="fa-solid fa-medal"></i> Suant la samarreta</button>
+                        <button type="button" class="select-chip" data-val="safareig"><i class="fa-solid fa-eye"></i> Assabentat de tot</button>
+                    </div>
+
+                    <div class="step-nav-row">
+                        <button type="button" class="wrapped-ghost-btn" onclick="nextFormStep(1)"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button type="button" class="wrapped-cta-btn" onclick="nextFormStep(3)">SEGÜENT <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PAS 3: MOBILITAT I FREQÜÈNCIA PEL POBLE -->
+                <div class="form-step" id="form-step-3">
+                    <label class="field-label">Com t'has desplaçat més aquest 2026?</label>
+                    <div class="chip-group" id="mobility-group">
+                        <button type="button" class="select-chip" data-val="tren"><i class="fa-solid fa-train-subway"></i> Patint Rodalies R4</button>
+                        <button type="button" class="select-chip" data-val="cotxe"><i class="fa-solid fa-car"></i> Cotxe i zona blava</button>
+                        <button type="button" class="select-chip" data-val="peu"><i class="fa-solid fa-person-walking"></i> A peu / patinet per obres</button>
+                        <button type="button" class="select-chip" data-val="bici"><i class="fa-solid fa-bicycle"></i> Bici / Collserola</button>
+                    </div>
+
+                    <label class="field-label">Quants cops per setmana trepitges el Centre / la Plaça?</label>
+                    <div class="chip-group" id="freq-group">
+                        <button type="button" class="select-chip" data-val="1"><i class="fa-solid fa-calendar-day"></i> 1-2 cops (puntual)</button>
+                        <button type="button" class="select-chip" data-val="4"><i class="fa-solid fa-shoe-prints"></i> 3-5 cops (habitual)</button>
+                        <button type="button" class="select-chip" data-val="7"><i class="fa-solid fa-crown"></i> Cada dia sense falta</button>
+                    </div>
+
+                    <div class="step-nav-row">
+                        <button type="button" class="wrapped-ghost-btn" onclick="nextFormStep(2)"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button type="button" class="wrapped-cta-btn" onclick="nextFormStep(4)">SEGÜENT <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PAS 4: FESTA MAJOR, CANDELERA I NIT -->
+                <div class="form-step" id="form-step-4">
+                    <label class="field-label">Quin va ser el teu pla estrella de Festa Major / Candelera?</label>
+                    <div class="chip-group" id="festa-habit-group">
+                        <button type="button" class="select-chip" data-val="camell"><i class="fa-solid fa-fire-flame-curved"></i> Sota les espurnes del Camell</button>
+                        <button type="button" class="select-chip" data-val="candelera"><i class="fa-solid fa-store"></i> Fira de la Candelera i tastets</button>
+                        <button type="button" class="select-chip" data-val="terror"><i class="fa-solid fa-ghost"></i> Marató Terror Molins / Cultura</button>
+                        <button type="button" class="select-chip" data-val="entitats"><i class="fa-solid fa-people-group"></i> Matossers, Crida i entitats</button>
+                    </div>
+
+                    <label class="field-label">On acabes un dissabte qualsevol a Molins?</label>
+                    <div class="chip-group" id="night-habit-group">
+                        <button type="button" class="select-chip" data-val="bedisco"><i class="fa-solid fa-music"></i> De festa / BeDisco</button>
+                        <button type="button" class="select-chip" data-val="terrasses"><i class="fa-solid fa-champagne-glasses"></i> Terrasses i sopar al poble</button>
+                        <button type="button" class="select-chip" data-val="esport_cap"><i class="fa-solid fa-futbol"></i> Partits, pistes o muntanya</button>
+                        <button type="button" class="select-chip" data-val="casa"><i class="fa-solid fa-couch"></i> Sofà i manta a casa</button>
+                    </div>
+
+                    <div class="step-nav-row">
+                        <button type="button" class="wrapped-ghost-btn" onclick="nextFormStep(3)"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button type="button" class="wrapped-cta-btn" onclick="nextFormStep(5)">SEGÜENT <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PAS 5: QUÈ T'HA CREMAT MÉS + FITA VISCUDA -->
+                <div class="form-step" id="form-step-5">
+                    <label class="field-label">Què t'ha fet treure més foc pels queixals el 2026?</label>
+                    <div class="chip-group" id="peeve-group">
+                        <button type="button" class="select-chip" data-val="zonablava"><i class="fa-solid fa-coins"></i> La nova Zona Blava</button>
+                        <button type="button" class="select-chip" data-val="obres"><i class="fa-solid fa-trowel-bricks"></i> Obres Miquel Tort / carrers</button>
+                        <button type="button" class="select-chip" data-val="pesta"><i class="fa-solid fa-ban"></i> Collserola tancat (pesta porcina)</button>
+                        <button type="button" class="select-chip" data-val="rodalies"><i class="fa-solid fa-train"></i> Retards Rodalies i ZBE</button>
+                        <button type="button" class="select-chip" data-val="economia"><i class="fa-solid fa-chart-line"></i> Pujada de l'IBI i vagues</button>
+                    </div>
+
+                    <label class="field-label">Quina fita del 2026 vas viure més de prop?</label>
+                    <div class="chip-group" id="milestone-group">
+                        <button type="button" class="select-chip" data-val="tour"><i class="fa-solid fa-bicycle"></i> Pas del Tour de França</button>
+                        <button type="button" class="select-chip" data-val="ascensos"><i class="fa-solid fa-trophy"></i> Ascensos Molins CF i CFS 99</button>
+                        <button type="button" class="select-chip" data-val="camell45"><i class="fa-solid fa-fire"></i> 45 anys del Camell i Terror</button>
+                        <button type="button" class="select-chip" data-val="once27k"><i class="fa-solid fa-money-bill-wave"></i> 4M€ de l'ONCE i 27.000 veïns</button>
+                        <button type="button" class="select-chip" data-val="eleccions9"><i class="fa-solid fa-check-to-slot"></i> Eleccions per 9 vots</button>
+                    </div>
+
+                    <div class="step-nav-row">
+                        <button type="button" class="wrapped-ghost-btn" onclick="nextFormStep(4)"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button type="button" class="wrapped-cta-btn" onclick="nextFormStep(6)">ÚLTIM PAS <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PAS 6: RÀNQUING DE 3 INTERESSOS -->
+                <div class="form-step" id="form-step-6">
+                    <label class="field-label" id="interest-step-label">Ordena els teus 3 temes (el 1r marcarà la teva notícia principal):</label>
+                    <div class="interest-cards-grid" id="interest-group">
+                        <button type="button" class="interest-tile" data-val="cultura">
+                            <i class="fa-solid fa-masks-theater"></i>
+                            <span>Cultura & Festes</span>
+                            <small>Candelera, Camell, Terror Molins</small>
+                        </button>
+                        <button type="button" class="interest-tile" data-val="successos">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Successos & Tensió</span>
+                            <small>Pesta porcina, detencions, vagues</small>
+                        </button>
+                        <button type="button" class="interest-tile" data-val="esports">
+                            <i class="fa-solid fa-trophy"></i>
+                            <span>Esports & Glòria</span>
+                            <small>Tour de França, ascensos, podis</small>
+                        </button>
+                        <button type="button" class="interest-tile" data-val="urbanisme">
+                            <i class="fa-solid fa-city"></i>
+                            <span>Obres & Carrers</span>
+                            <small>Zona blava, ZBE, poliesportiu</small>
+                        </button>
+                        <button type="button" class="interest-tile" data-val="societat">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Gent & Societat</span>
+                            <small>Eleccions, premis, 27.000 veïns</small>
+                        </button>
+                    </div>
+
+                    <div class="step-nav-row">
+                        <button type="button" class="wrapped-ghost-btn" onclick="nextFormStep(5)"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button type="button" id="start-btn" class="wrapped-cta-btn">DESBLOQUEJA EL 2026</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BARRA SUPERIOR I PUNTS DE PROGRÉS LATERALS
+         ========================================== -->
+    <header id="wrapped-hud" class="hidden">
+        <div class="hud-left">
+            <span class="hud-badge">2026WRAPPED</span>
+            <span class="hud-user" id="hud-username">MOLINS</span>
+        </div>
+        <div class="hud-right-group">
+            <button type="button" class="hud-restart" id="audio-toggle-btn" onclick="toggleAmbientAudio()" title="Música ambiental suau">
+                <i class="fa-solid fa-volume-xmark"></i> Ambient
+            </button>
+            <button type="button" class="hud-restart" onclick="location.reload()" title="Tornar a configurar">
+                <i class="fa-solid fa-rotate-right"></i> Reiniciar
+            </button>
+        </div>
+    </header>
+
+    <nav id="side-dots" class="hidden" aria-label="Navegació de seccions"></nav>
+
+    <!-- ==========================================
+         CONTENIDOR PRINCIPAL DE SCROLL (12 SECCIONS)
+         ========================================== -->
+    <main id="wrapped-scroll-container"></main>
+
+    <!-- Dades i Lògica -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
